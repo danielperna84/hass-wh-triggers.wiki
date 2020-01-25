@@ -1,1 +1,1 @@
-Welcome to the hass-wh-triggers wiki!
+This Wiki provides information on how to operate HASS-WH-Triggers. Use the menu on the right to navigate to sections of interest.
