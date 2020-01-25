@@ -23,5 +23,5 @@ The Secret / QR code will only be displayed until TOTP has been used at least on
 Later on the _Secret_ box will display _Initialized_ to indicate the active token.
 
 ##### Important
-The TOTP secret is encrypted before storing it to the database. The key for encryption is the one you pass when starting the application by using the environment variable `FLASK_SECRET_KEY`. If you don't pass this value, a random key is generated with each application start. Hence it will not be possible to decrypt the stored TOTP secrets anymore!  
+The TOTP secret is encrypted before storing it to the database. The key for encryption is the one you pass when starting the application by using the environment variable `FLASK_SECRET_KEY`. If you don't pass this value, a random key is generated with each application start. Hence it will not be possible to decrypt the stored TOTP secrets anymore! In this case the _Secret_ box will display _Invalid_.  
 TL;DR: TOTP requires `FLASK_SECRET_KEY` to be set as an environment variable at startup. Read [this](https://flask.palletsprojects.com/en/1.1.x/quickstart/#sessions) for more information about the key.
