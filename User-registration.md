@@ -4,15 +4,18 @@ When you first run this app and access it with your browser, you will automatica
 
 Registration of additional users requires a registration token, created by an user with administrative privileges. These tokens can be created in the _Admin_ menu at _Registration tokens_. Click the _Add token_ button. The page will refresh and display the created token. Click on the token to generate a registration-URI that you can send to users whom you want to grant access. Registration is only possible with a valid token. Attempts to register with invalid tokens result in IP banning after multiple failed attempts.
 
-### After registration
+### After registration (2-Factor configuration)
 
 Once a user is registered he is automatically logged in and redirected to the 2-Factor configuration. Without the second factor further logins are not possible. Hence this step should __not__ be skipped if the user should be able to log in without manually created OTPs.
 
 At the 2-Factor configuration you can set up either (multiple) FIDO2 / WebAuthn tokens or a single TOTP token. FIDO2 is recommended because it attaches authentication to a specific device. You can use TOTP as a fallback or alternative. But keep in mind that the _secrets_ used for TOTP can be enrolled on multiple devices or shared in other ways.
 
-#### FIDO2
+#### FIDO2 / WebAuthn
 
 To enroll your FIDO2 token enter a name for it, then click _Add FIDO2 token_. Follow the instructions displayed by your browser to complete the enrollment process. If no errors occurred, the token will be added to the table above.
+
+##### Important
+FIDO2 / WebAuthn does not work without certificates. So however you deploy the app, make sure it can be accessed using an encrypted connection.
 
 #### TOTP
 
