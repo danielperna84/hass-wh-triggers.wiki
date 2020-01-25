@@ -18,8 +18,10 @@ To enroll your FIDO2 token enter a name for it, then click _Add FIDO2 token_. Fo
 
 If you choose to use TOTP, click the _Generate TOTP token_ button. You will be prompted to continue because this process will overwrite existing tokens from a previous enrollment (if you have added a TOTP token before). After confirming the prompt the page will refresh and you will see the _Base32 secret_ the TOTP will be derived from during authentication. Depending on your authenticator you now either have to enter the _Base32 secret_, or you can scan the QR Code displayed below. If you are doing this from a mobile device, tapping the QR Code should automatically add the token to your authenticator application. The QR Code is based on the _Provisioning URI_ you can find here as well. Use this URI if you want to create the QR Code manually.
 
-Important: The Secret / QR code will only be displayed until TOTP has been used at least once to authenticate (this _initializes_ the token). This is done to prevent the user from sharing the secret later on. We can however not stop him from taking a screenshot of this data.  
+##### Important
+The Secret / QR code will only be displayed until TOTP has been used at least once to authenticate (this _initializes_ the token). This is done to prevent the user from sharing the secret later on. We can however not stop him from taking a screenshot of this data.  
 Later on the _Secret_ box will display _Initialized_ to indicate the active token.
 
-Important: The TOTP secret is encrypted before storing it to the database. The key for encryption is the one you pass when starting the application by using the environment variable `FLASK_SECRET_KEY`. If you don't pass this value, a random key is generated with each application start. Hence it will not be possible to decrypt the stored TOTP secrets anymore!  
+##### Important
+The TOTP secret is encrypted before storing it to the database. The key for encryption is the one you pass when starting the application by using the environment variable `FLASK_SECRET_KEY`. If you don't pass this value, a random key is generated with each application start. Hence it will not be possible to decrypt the stored TOTP secrets anymore!  
 TL;DR: TOTP requires `FLASK_SECRET_KEY` to be set as an environment variable at startup. Read [this](https://flask.palletsprojects.com/en/1.1.x/quickstart/#sessions) for more information about the key.
