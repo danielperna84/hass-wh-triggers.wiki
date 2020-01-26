@@ -4,7 +4,8 @@
 
 When you first run this app and access it with your browser, you will automatically be redirected to an URI like this: `https://yourdomain.com/register/none`. This specific URI only works as long as no users are registered. The user you register as will become the administrator user. Choose a very secure password for this user. The next step will ask you to set up your 2-Factor authentication token. More information on this in the next section.
 
-Registration of additional users requires a registration token, created by an user with administrative privileges. These tokens can be created in the _Admin_ menu at _Registration tokens_. Select a duration for how long the token should be valid and click the _Add token_ button. The page will refresh and display the created token. Click on the token to generate a registration-URI that you can send to users whom you want to grant access. Registration is only possible with a valid token. Attempts to register with invalid tokens result in IP banning after multiple failed attempts.
+Registration of additional users requires a registration token, created by an user with administrative privileges. These tokens can be created in the _Admin_ menu at _Registration tokens_. Select a duration for how long the token should be valid and click the _Add token_ button. If the user should only be able to log in with a manually created OTP token, check the _OTP only_ checkbox. He will be able to configure 2nd factors, but they can't be used to authenticate.  
+The page will refresh and display the created token. Click on the token to generate a registration-URI that you can send to users whom you want to grant access. Registration is only possible with a valid token. Attempts to register with invalid tokens result in IP banning after multiple failed attempts.
 
 ## 2-Factor configuration (step 2)
 
@@ -35,11 +36,11 @@ TL;DR: TOTP requires `FLASK_SECRET_KEY` to be set as an environment variable at 
 
 When accessing your webapp (without being logged in already), the user has to authenticate by providing his username and password.
 
-### FIDO2
+### FIDO2 / WebAuthn
 
 If the user is coming from a device which is enrolled with FIDO2, he can just hit _Login_. If the username and password are correct, the browser will display the authentication dialog used to verify the device. This may include authentication with a PIN, fingerprint, NFC token etc.. If this was successful, the user will be logged in and redirected to the trigger list.
 
-### TOTP
+### TOTP (Time-based One-time Password)
 
 If the user uses TOTP for verification, the current TOTP-code from the authenticator has to be entered in the third text field. Usually authenticator apps allow to copy the code the the devices clipboard in some way, allowing the user to paste it without effort. Once this has been done, he can hit _Login_. If the username, password and TOTP code are correct, the user will be logged in and redirected to the trigger list.
 
@@ -50,3 +51,9 @@ TOTP relies on accurate system time on both client and server side.
 #### Important
 
 TOTP codes have a rather short lifetime. If your authenticator app indicates that the current code will expire soon, wait for the next iteration. In this app TOTP codes only pass verification if they match the one that is currently valid on the server. There currently is no mechanism that calculates the previous or next code to handle tokens where the time is out of sync.
+
+### OTP (One-time Password)
+
+If neither FIDO2 nor TOTP are configured __OR__ the user is marked as OTP-only, the user requires a manually generated OTP. An administrator can create such tokens at _OTP_ within the _Admin_ menu. The user for which the OTP should be valid has to be selected from the list of users. Additionally the expiration time (default is 5 minutes) can be adjusted as required. After clicking _Add token_ the page will refresh and display the newly generated token in the table at the top of the site. Clicking the token will create the full Login-URI the user has to access to be able to log in. Since there is no input field for the OTP token on the login site, the token has to be provided by the URI.
+
+A user who is accessing the login site with such a token only has to enter his username and password to log in successfully. Authentication will fail is the token is invalid, expired or assigned to a different user.
