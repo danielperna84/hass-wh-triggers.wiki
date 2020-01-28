@@ -1,0 +1,3 @@
+# Banlist
+
+This section of the webapp provides you with an overview of currently banned IP addresses. IP addresses that show up here and exceed the configured banlimit within the configured ban time will get a [401](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401) response to __every__ request to the webapp. For those clients to regain access you either have to remove the IP address from the banlist, or the client has to wait for the bin time to expire.
