@@ -16,6 +16,11 @@ Configure how many failed attempts at logging in, registering or accessing a log
 
 This is the time for how long requests from banned IP addresses will be rejected. The main purpose of this feature is to prevent brute force attacks by slowing down the frequency at which certain functions of the webapp can be accessed. By not banning the client infinitely, he has the option to retry a login once the timeout has passed. This way legitimate users still can gain access without the help of an administrator in case they just have forgotten their credentials or failed at providing their 2nd factor correctly.
 
+## TOTP
+
+You can globally disable TOTP if you don't want users to authenticate using TOTP tokens. This will also hide the options to generate / delete TOTP tokens in the 2-Factor configuration of the users.  
+Alternatively you can disable TOTP per user in the users overview.
+
 ## Ignore SSL
 
 Check this checkbox if SSL verification for your webhook URIs should be disabled. Only turn this off if your Home Assistant does not use valid certificates.
