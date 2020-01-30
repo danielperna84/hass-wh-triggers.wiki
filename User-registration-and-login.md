@@ -50,7 +50,7 @@ TOTP relies on accurate system time on both client and server side.
 
 #### Important
 
-TOTP codes have a rather short lifetime. If your authenticator app indicates that the current code will expire soon, wait for the next iteration. In this app TOTP codes only pass verification if they match the one that is currently valid on the server. There currently is no mechanism that calculates the previous or next code to handle tokens where the time is out of sync.
+TOTP codes have a rather short lifetime (30 seconds). If your authenticator app indicates that the current code will expire soon, wait may have to wait for the next iteration. In this app TOTP codes only pass verification if they match the one that is currently valid on the server, plus one before and one after. So one specific token has a total lifetime of 90 seconds.
 
 ### OTP (One-time Password)
 
