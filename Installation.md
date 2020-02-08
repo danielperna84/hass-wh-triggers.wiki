@@ -21,7 +21,7 @@ chmod 755 start.sh
 ```
 
 ## Using [Gunicorn](https://gunicorn.org/)
-The method above utilizes Flasks embedded webserver. For production use it is recommended to use a _real_ webserver to handle the connections. Gunicorn is a popular example of such a webserver. Here is how to use this application with Gunicorn using the the paths from above and a self-signed TLS certificate.
+The method above utilizes Flasks embedded webserver. For production use it is recommended to use a _real_ webserver to handle the connections. Gunicorn is a popular example of such a webserver. Here is how to use this application with Gunicorn using the the paths from above and a self-signed TLS certificate. The `start.sh` and `wsgi.py` are not needed in this case.
 ```bash
 # Install gunicorn
 pip install gunicorn
@@ -31,3 +31,6 @@ openssl req -newkey rsa:2048 -nodes -keyout server.key -x509 -out server.crt
 APP_CONFIG_FILE=/tmp/hass-wh-triggers/config.cfg gunicorn -w 4 --bind 0.0.0.0:8443 \
 hass_wh_triggers.app:app --certfile=/tmp/hass-wh-triggers/server.crt --keyfile=/tmp/hass-wh-triggers/server.key
 ```
+
+## Using Gunicorn with [Systemd](https://www.freedesktop.org/wiki/Software/systemd/)
+[This](https://github.com/danielperna84/hass-wh-triggers/blob/master/hass-wh-triggers.service) is an example unit file to run the application as a service using Systemd. In this case the virtualenv has been created in `/var/www/hass-wh-triggers`, which is where the `config.cfg` is located as well. The application itself and Gunicorn have been installed like in the example above.
