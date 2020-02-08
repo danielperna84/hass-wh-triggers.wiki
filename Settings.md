@@ -16,6 +16,10 @@ Configure how many failed attempts at logging in, registering or accessing a log
 
 This is the time for how long requests from banned IP addresses will be rejected. The main purpose of this feature is to prevent brute force attacks by slowing down the frequency at which certain functions of the webapp can be accessed. By not banning the client infinitely, he has the option to retry a login once the timeout has passed. This way legitimate users still can gain access without the help of an administrator in case they just have forgotten their credentials or failed at providing their 2nd factor correctly.
 
+## Max. FIDO2 tokens per user:
+
+You can limit the amount of FIDO2 tokens a user can enroll. By default this is set to `1` to prohibit users from adding further tokens they might share once they have already enrolled their _own_ token. You may raise this setting temporarily to allow users to add more tokens, and then set it back to `1` to ensure no more additional tokens will be added.
+
 ## TOTP
 
 You can globally disable TOTP if you don't want users to authenticate using TOTP tokens. This will also hide the options to generate / delete TOTP tokens in the 2-Factor configuration of the users.  
