@@ -1,5 +1,21 @@
 HASS-WH-Triggers is available via [pip](https://pypi.org/project/hass-wh-triggers/). Deployment depends on what kind of server you are going to run this on. This is a [Flask](https://www.palletsprojects.com/p/flask/) application, so their [deployment options](https://flask.palletsprojects.com/en/1.1.x/deploying/) may be a good resource to get started.
 
+# Static configuration options
+
+### SECRET_KEY
+
+This key will be used by Flask to sign cookies. The value in the example [config.cfg](https://github.com/danielperna84/hass-wh-triggers/blob/master/config.cfg) is pretty random to begin with. But since it is public (here on GitHub) it is not secure anymore. You can generate a random key with this command: `python3 -c 'import os;print(os.urandom(40))'`. You have to include the `b'...` bit at the beginning!
+
+### SQLALCHEMY_DATABASE_URI
+
+This is where the app will look for your database. The default points to a SQLite database in `/tmp/settings.db`. Adjust this part according to your requirements.
+
+### RP_ID and ORIGIN
+
+The FIDO2 authentication requires a proper configuration in terms of TLS and your systems hostname. The certificate can be self-signed, but it has to be issued for the correct hostname / [FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name). The [RP_ID](https://www.w3.org/TR/webauthn/#rp-id) must be the valid domain string. The [ORIGIN](https://www.w3.org/TR/html53/browsers.html#concept-cross-origin) effectively is the URI at which the app can be accessed.
+
+# Installation
+
 ## Example installation on [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) (Debian)
 This assumes you have already installed Python 3 (including the [venv](https://docs.python.org/3/library/venv.html) module), `pip` (and maybe other dependencies that don't ship with the default Debian environment) and _curl_.
 ```bash
