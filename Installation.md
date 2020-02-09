@@ -34,3 +34,15 @@ hass_wh_triggers.app:app --certfile=/tmp/hass-wh-triggers/server.crt --keyfile=/
 
 ## Using Gunicorn with [Systemd](https://www.freedesktop.org/wiki/Software/systemd/)
 [This](https://github.com/danielperna84/hass-wh-triggers/blob/master/hass-wh-triggers.service) is an example unit file to run the application as a service using Systemd. In this case the virtualenv has been created in `/var/www/hass-wh-triggers`, which is where the `config.cfg` is located as well. The application itself and Gunicorn have been installed like in the example above.
+
+## Using [Docker](https://www.docker.com/)
+HASS-WH-Triggers is available as a _linux/amd64_ image at [Docker Hub](https://hub.docker.com/repository/docker/danielperna84/hass-wh-triggers) with the tag `danielperna84/hass-wh-triggers:latest`. If you're on Linux and have docker installed, follow these steps to run the container:
+```bash
+mkdir config
+# Create self-signed certificate for localhost or copy your own
+openssl req -newkey rsa:2048 -nodes -keyout config/server.key -x509 -out config/server.crt -subj "/C=XX/ST=None/O=None/CN=localhost"
+curl -o config/config.cfg https://raw.githubusercontent.com/danielperna84/hass-wh-triggers/master/config.cfg
+# In config.cfg set SQLALCHEMY_DATABASE_URI to 'sqlite:////config/settings.db'
+# If you are running this on a publicly reachable host, set RP_ID and ORIGIN to match your hostname
+docker run --publish 8443:8443 --mount type=bind,source="$(pwd)/config",target=/config danielperna84/hass-wh-triggers:latest
+```
