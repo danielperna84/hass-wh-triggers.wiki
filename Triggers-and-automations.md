@@ -67,3 +67,27 @@ If you add a trigger with the trigger data `{"test": "foo"}` and check the _Incl
 ```
 2020-01-17 22:22:37 WARNING (MainThread) [homeassistant.components.system_log.external] {'test': 'foo', 'user': 'john.doe'}
 ```
+
+And here a more complex automation with the user as a condition and multiple actions.
+
+```yaml
+- alias: Unlock the door
+  description: Unlocking the door via HASS-WH-Triggers
+  trigger:
+  - platform: webhook
+    webhook_id: secretwebhookid
+  condition:
+  - condition: template
+    value_template: '{{ trigger.json.user in ["bob", "alice"] }}'
+  action:
+  - service: lock.unlock
+    data:
+      entity_id: lock.mylock
+  - service: switch.turn_on
+    data:
+      entity_id: switch.myswitch
+  - service: system_log.write
+    data_template:
+      message: "{{ trigger.json.user }} has unlocked the door"
+      level: warning
+```
