@@ -46,6 +46,18 @@ This is just used internally and will __not__ be stored encrypted. Do __not__ us
 
 When this checkbox is checked, the trigger data will be extended with the user information of the user that executed the trigger. This can be used to fine tune the automation by using the username as a condition.
 
+#### Require Geolocation
+
+A trigger can require the user to provides his location prior to firing the trigger, and will fail if the user rejects to do so. If the user accepts, the payload sent to Home Assistant will include the additional keys `latitude`, `longitude` and `accuracy`. This can be useful the check if the trigger has not been fired from the other side of the globe. If you activate this, a small globe-icon will be displayed next to the caption in the trigger view.
+
+#### Disable trigger
+
+Use this checkbox to disable a trigger without deleting it. All data will be retained, but the trigger can't be fired and will not be displayed to the users.
+
+#### Available to users
+
+User can only see triggers that have been assigned to them. On regular computers the used `select multiple` element might not be easy to use if you don't know this type of element. You have to hold the `CTRL` key (or `CMD` on Mac) to add / remove items from your selection.
+
 ## Automation in Home Assistant
 
 This is a minimal automation in Home Assistant (YAML style) that will write a message to the logs at the `warning` level. It includes the trigger data, allowing you to observe what data arrives at Home Assistant after executing the trigger.
