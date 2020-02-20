@@ -9,7 +9,7 @@ The page will refresh and display the created token. Click on the token to gener
 
 ## 2-Factor configuration (step 2)
 
-Once a user is registered he is automatically logged in and redirected to the 2-Factor configuration. Without the second factor further logins are not possible. Hence this step should __not__ be skipped if the user should be able to log in without manually created OTPs.
+Once a user is registered he is automatically logged in and redirected to the 2-Factor section of the `Security` settings. Without the second factor further logins are not possible. Hence this step should __not__ be skipped if the user should be able to log in without manually created OTPs.
 
 At the 2-Factor configuration you can set up either (multiple) FIDO2 / WebAuthn tokens or a single TOTP token. FIDO2 is recommended because it attaches authentication to a specific device. You can use TOTP as a fallback or alternative. But keep in mind that the _secrets_ used for TOTP can be enrolled on multiple devices or shared in other ways.
 
