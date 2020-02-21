@@ -115,3 +115,6 @@ data_template:
   message: '{{trigger.json.user}}'
 service: notify.my_telegram
 ```
+
+Have a look at the [DISTANCE](https://www.home-assistant.io/docs/configuration/templating/#distance) section of the Home Assistant documentation on how to make use of the location information. This template for example will evaluate to `True` in case the distance to _Home_ is less than `1`:  
+`{{ distance(trigger.json.latitude, trigger.json.longitude) < 1 }}`.
