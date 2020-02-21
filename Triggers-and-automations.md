@@ -103,3 +103,15 @@ And here a more complex automation with the user as a condition and multiple act
       message: "{{ trigger.json.user }} has unlocked the door"
       level: warning
 ```
+
+And this is just the action part of an automation (YAML mode in the automation editor) where the location of the user gets sent as a location-message using a Telegram notifier:
+
+```yaml
+data_template:
+  data:
+    location:
+      latitude: '{{trigger.json.latitude}}'
+      longitude: '{{trigger.json.longitude}}'
+  message: '{{trigger.json.user}}'
+service: notify.my_telegram
+```
