@@ -14,6 +14,23 @@ This is where the app will look for your database. The default points to a SQLit
 
 The FIDO2 authentication requires a proper configuration in terms of TLS and your systems hostname. The certificate can be self-signed, but it has to be issued for the correct hostname / [FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name). The [RP_ID](https://www.w3.org/TR/webauthn/#rp-id) must be the valid domain string. The [ORIGIN](https://www.w3.org/TR/html53/browsers.html#concept-cross-origin) effectively is the URI at which the app can be accessed.
 
+### PREFIX (reverse proxy deployment)
+
+When deploying this app behind a reverse proxy like Nginx, it might be required to pass the [location](http://nginx.org/en/docs/http/ngx_http_core_module.html#location) of the application root when it is not at `/`. Practically speaking, if your Nginx configuration looks like this:
+
+```
+server {
+  listen 8443 ssl;
+  ...
+  location /hass-wh-triggers/ {
+    proxy_pass https://localhost:8444/;
+  }
+}
+```
+
+...set `PREFIX = "/hass-wh-triggers"` in your configuration file to let the app know it is not operating at the root folder.  
+In this example you would also have to set `ORIGIN = "https://localhost:8444"` - the port the app itself is listening on has to be configured in this case, not the _external_ port Nginx is listening on.
+
 # Installation
 
 ## Example installation on [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) (Debian)
